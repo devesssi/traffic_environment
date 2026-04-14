@@ -76,3 +76,19 @@ void Intersection::spawnRandomTraffic() {
     north.push_back(Car(next_car_id++));
     east.push_back(Car(next_car_id++));
 }
+
+int Intersection::discretizeTraffic(int count) {
+    if (count == 0) return 0;
+    if (count <= 3) return 1;
+    return 2; // Heavy traffic
+}
+
+
+std::string Intersection::getState() {
+    std::string state = std::to_string(discretizeTraffic(static_cast<int>(north.size()))) + "-" +
+                        std::to_string(discretizeTraffic(static_cast<int>(south.size()))) + "-" +
+                        std::to_string(discretizeTraffic(static_cast<int>(east.size()))) + "-" +
+                        std::to_string(discretizeTraffic(static_cast<int>(west.size()))) + "-" +
+                        (is_ns_green ? "1" : "0");
+    return state;
+}

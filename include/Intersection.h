@@ -5,6 +5,7 @@
 
 #include <deque>
 #include <vector>
+#include <string>
 
 // THE CAR STRUCT
 struct Car {
@@ -22,6 +23,7 @@ private:
     std::deque<Car> south;
     std::deque<Car> east;
     std::deque<Car> west;
+    
 
     bool is_ns_green; 
     int next_car_id;
@@ -36,4 +38,6 @@ public:
     int step(int action);
     void render();
     void spawnRandomTraffic();
+    std::string getState();
+    int discretizeTraffic(int car_count);    
 };
